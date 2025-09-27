@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <group android:checkableBehavior="single">
+
+        <item android:title="Features">
+
+        <menu>
+        <item
+            android:id="@+id/nav_digitant"
+            android:icon="@drawable/dashboard"
+            android:title="DigiAssistant" />
+
+        <item
+            android:id="@+id/utilities"
+            android:icon="@mipmap/utilities"
+            android:title="Utilities" />
+
+        <item
+            android:id="@+id/help"
+            android:icon="@mipmap/ic_help"
+            android:title="Help" />
+        </menu>
+        </item>
+    </group>
+
+    <item android:title="Communicate">
+        <menu>
+
+            <item
+                android:id="@+id/nav_developer"
+                android:icon="@mipmap/ic_developer"
+                android:title="Contact Developer" />
+            <item
+                android:id="@+id/nav_send"
+                android:icon="@drawable/ic_rate_review"
+                android:title="Send Feedback" />
+
+            <item
+                android:id="@+id/nav_share"
+                android:icon="@drawable/ic_share"
+                android:title="Rate us &amp; Share " />
+
+
+
+
+
+        </menu>
+    </item>
+
+</menu>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#ed8647</color>
+    <color name="colorAccent">#ff8840</color>
+    <color name="colorbg">#ffffff</color>
+    <color name="brown">#2D0C11</color>
+
+
+    <!-- Screens background -->
+    <color name="bg_screen1">#0199cf</color>
+    <color name="bg_screen2">#f1d45b</color>
+    <color name="bg_screen3">#009687</color>
+
+    <!-- dots active colors -->
+    <color name="dot_active">#000000</color>
+
+
+    <!-- dots inactive colors -->
+    <color name="dot_inactive">#cccccc</color>
+
+
+    <!--firebase auth -->
+
+    <color name="white">#ffffff</color>
+
+</resources>

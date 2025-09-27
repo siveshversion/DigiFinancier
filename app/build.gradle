@@ -1,0 +1,97 @@
+buildscript {
+    repositories {
+        google() // Added Google Maven repository for Crashlytics Gradle plugin
+        maven { url = 'https://plugins.gradle.org/m2/' }
+    }
+
+    dependencies {
+        // Updated Crashlytics Gradle plugin to 1.28.0 for compatibility with the Android Gradle plugin
+        classpath 'com.google.firebase:firebase-crashlytics-gradle:3.0.6'
+    }
+}
+apply plugin: 'com.android.application'
+apply plugin: 'com.google.firebase.crashlytics'
+
+repositories {
+    google()
+    mavenCentral()
+    maven { url = 'https://jitpack.io' }
+}
+
+android {
+    namespace 'com.cognitionthirst.mask.digifinancier'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.cognitionthirst.mask.digifinancier"
+        minSdk 23
+        targetSdk 36
+        versionCode 8
+        versionName '1.4'
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+    productFlavors {
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'  ], dir: 'libs')
+    androidTestImplementation('com.android.support.test.espresso:espresso-core:2.2.2', {
+        exclude group: 'com.android.support', module: 'support-annotations'
+
+    })
+    // Add to the bottom of the file
+    implementation files('libs/GraphView-4.2.1.jar')
+
+    implementation('io.branch.sdk.android:library:5.20.3@aar') {
+        transitive = true
+    }
+
+    testImplementation 'junit:junit:4.13.2'
+    implementation 'androidx.cardview:cardview:1.0.0'
+    implementation 'androidx.appcompat:appcompat:1.7.1'
+    implementation 'com.google.android.material:material:1.13.0'
+    implementation 'com.github.Hitomis:CircleMenu:master-SNAPSHOT'
+    implementation 'com.github.clans:fab:1.6.4'
+
+    implementation 'com.google.firebase:firebase-core:21.1.1'
+    implementation 'com.google.android.gms:play-services-auth:21.4.0'
+    implementation 'com.google.firebase:firebase-database:22.0.1'
+    implementation 'com.google.firebase:firebase-storage:22.0.1'
+    implementation('com.google.firebase:firebase-auth:24.0.1') {
+        transitive = true
+    }
+    implementation('com.google.firebase:firebase-messaging:25.0.1') {
+        transitive = true
+    }
+    implementation('com.google.firebase:firebase-config:23.0.1') {
+        transitive = true
+    }
+
+    implementation 'com.google.android.gms:play-services-analytics:18.1.1'
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.1'
+    implementation 'androidx.legacy:legacy-support-v4:1.0.0'
+    implementation 'pl.droidsonroids.gif:android-gif-drawable:1.2.29'
+    testImplementation 'junit:junit:4.13.2'
+
+
+    implementation 'com.github.txusballesteros:bubbles-for-android:1.2.1'
+}
+apply plugin: 'com.google.gms.google-services'
+
+repositories {
+    maven { url = "https://jitpack.io" }
+}

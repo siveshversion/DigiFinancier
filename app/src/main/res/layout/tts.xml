@@ -1,0 +1,97 @@
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools" android:layout_width="match_parent"
+    android:layout_height="match_parent" android:paddingLeft="16dp"
+    android:paddingRight="16dp"
+    android:paddingTop="16dp"
+    android:paddingBottom="16dp" tools:context=".Tts"
+    android:orientation="vertical"
+    >
+
+    <TextView
+        android:id="@+id/topic"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+
+
+        android:fontFamily="sans-serif"
+
+        android:padding="@dimen/activity_horizontal_margin"
+        android:text="Text To Speech"
+        android:textAppearance="@style/Base.TextAppearance.AppCompat.Large"
+        android:textColor="@color/colorPrimary"
+        tools:ignore="HardcodedText,UnusedAttribute" />
+
+
+    <EditText
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:hint="Type your text to read"
+        android:layout_below="@+id/topic"
+        android:id="@+id/text"
+        android:backgroundTint="@color/colorPrimary"
+        android:inputType="textEmailAddress"
+        android:textColor="@color/brown"
+        android:textColorHint="@color/brown"
+        tools:ignore="HardcodedText,UnusedAttribute" />
+
+
+    <Button
+        android:layout_width="85dp"
+        android:layout_height="85dp"
+        android:layout_alignParentBottom="true"
+        android:background="@mipmap/ic_stop"
+        android:textColor="@color/white"
+        android:id="@+id/btn"/>
+
+    <Button
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentBottom="true"
+        android:background="@mipmap/ic_play"
+        android:textColor="@color/white"
+        android:id="@+id/stop"
+        android:layout_alignParentEnd="true"
+        tools:ignore="RtlHardcoded" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="30dp"
+        android:layout_marginBottom="15dp"
+        android:textColor="@color/colorPrimary"
+        android:layout_above="@+id/stop"
+        android:text="PLAY"
+        android:layout_marginLeft="30dp"
+        tools:ignore="HardcodedText,RtlHardcoded" />
+
+    <TextView
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+
+    android:textColor="@color/colorPrimary"
+        android:layout_alignParentBottom="true"
+        android:textSize="20sp"
+
+   android:layout_centerHorizontal="true"
+    android:text="Tap to play/stop"
+        tools:ignore="HardcodedText" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/btn"
+        android:layout_marginEnd="23dp"
+        android:textColor="@color/colorPrimary"
+        android:layout_alignParentRight="true"
+        android:layout_marginBottom="5dp"
+        android:text="STOP"
+        android:layout_marginRight="23dp"
+        android:layout_alignParentEnd="true"
+        tools:ignore="HardcodedText,RtlHardcoded" />
+
+</RelativeLayout>
+
+

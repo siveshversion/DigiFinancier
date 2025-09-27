@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/orange"
+
+    app:layout_behavior="@string/appbar_scrolling_view_behavior"
+    tools:context="com.cognitionthirst.mask.digifinancier.DigiFinancier"
+    tools:showIn="@layout/app_bar_digi_financier"
+
+    >
+
+    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        android:orientation="vertical"
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        tools:ignore="ScrollViewSize">
+
+
+
+
+    <TextView
+        android:id="@+id/topic"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:textSize="24sp"
+        android:layout_marginTop="50dp"
+        android:fontFamily="sans-serif-light"
+        android:text="Thought of the Day"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentLeft="true"
+        tools:targetApi="jelly_bean"
+        tools:ignore="HardcodedText,ObsoleteLayoutParam,RtlHardcoded" />
+
+    <TextView
+        android:id="@+id/message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:gravity="center"
+        android:textSize="22sp"
+        android:fontFamily="sans-serif-light"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="40dp"
+        android:background="@drawable/textview_border"
+        android:paddingTop="20dp"
+        android:paddingBottom="20dp"
+        android:paddingRight="10dp"
+        android:paddingLeft="10dp"
+        android:text="Waiting For Internet Connectivity"
+        tools:ignore="HardcodedText,ObsoleteLayoutParam,UnusedAttribute" />
+
+
+    <com.cognitionthirst.mask.digifinancier.TypeWriter
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:id="@+id/about_app"
+        android:textAlignment="center"
+
+        android:gravity="center"
+        android:textAppearance="@android:style/TextAppearance.Large"
+        android:textSize="22sp"
+        android:fontFamily="sans-serif"
+        android:textColor="#734A01"
+
+        android:layout_below="@+id/message"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentLeft="true"
+        tools:ignore="ObsoleteLayoutParam,RtlHardcoded,UnusedAttribute" />
+
+
+
+        <TextView
+        android:id="@+id/date"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/about_app"
+        android:textSize="22sp"
+        android:paddingBottom="60dp"
+        android:layout_gravity="center"
+        android:layout_marginTop="5dp"
+            tools:ignore="ObsoleteLayoutParam" />
+
+
+
+    </LinearLayout>
+
+
+</ScrollView>
+
+

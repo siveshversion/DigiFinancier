@@ -1,0 +1,55 @@
+{
+  "project_info": {
+    "project_number": "790616000253",
+    "firebase_url": "https://digifinancier-dec73.firebaseio.com",
+    "project_id": "digifinancier-dec73",
+    "storage_bucket": "digifinancier-dec73.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:790616000253:android:9e4220638e2a04a3",
+        "android_client_info": {
+          "package_name": "com.cognitionthirst.mask.digifinancier"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "790616000253-fjjimk7tdr13kt9ssphditd60ion2d09.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.cognitionthirst.mask.digifinancier",
+            "certificate_hash": "cc64e468c2e15130bd2f17d55f61d478c3f1cb9a"
+          }
+        },
+        {
+          "client_id": "790616000253-mrhogs782ll01ntn44q69jdma33bd9hu.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBuk5I2ABDEE1QIvnXxFMUsnhsH0h3M2i0"
+        }
+      ],
+      "services": {
+        "analytics_service": {
+          "status": 1
+        },
+        "appinvite_service": {
+          "status": 2,
+          "other_platform_oauth_client": [
+            {
+              "client_id": "790616000253-mrhogs782ll01ntn44q69jdma33bd9hu.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        },
+        "ads_service": {
+          "status": 2
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,52 @@
+<resources>
+    <string name="app_name">DigiFinancier</string>
+    <string name="developer_name">M@$k</string>
+    <string name="config">Config</string>
+    <string name="random_images">WE NEVER LET OUR USER BORED</string>
+    <string name="content">Piccies To Aspire You</string>
+
+
+
+
+
+    <string name="next">Next</string>
+    <string name="skip">Skip</string>
+    <string name="start">Start</string>
+    <string name="title_slide1">Personal Assistant</string>
+    <string name="desc_slide1">A Digital PA to simplify your Task</string>
+    <string name="title_slide3">Increase Earnings</string>
+    <string name="desc_slide3">Manage Finances by linking with Google sheets</string>
+    <string name="title_slide2">DigiAssistant &#38; Utilities</string>
+    <string name="desc_slide2">Manages the area to be concentrated just by few taps</string>
+
+
+    <!-- firebase auth-->
+
+    <string name="action_sign_in_short">Register</string>
+    <string name="email">Email</string>
+    <string name="minimum_password">Password too short, enter minimum 6 characters!</string>
+    <string name="auth_failed">Authentication failed, check your email and password or sign up</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="btn_login">LOGIN</string>
+    <string name="btn_link_to_register">Sign up</string>
+    <string name="btn_link_to_login">Already registered. Login Me!</string>
+    <string name="btn_forgot_password">Forgot my password</string>
+    <string name="btn_reset_password">Reset Password</string>
+    <string name="btn_back"><![CDATA[<< Back]]></string>
+    <string name="lbl_forgot_password">Forgot password?</string>
+    <string name="forgot_password_msg">We just need your registered Email Id to sent you password reset instructions.</string>
+
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+
+    <string name="title_activity_digi_financier">DigiFinancier</string>
+
+    <!-- TODO: Remove or change this placeholder text -->
+
+
+</resources>
+
+
+
+

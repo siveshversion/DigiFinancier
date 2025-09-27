@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+
+    tools:context="com.cognitionthirst.mask.digifinancier.Hwtu">
+
+    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        android:orientation="vertical"
+        android:layout_marginTop="10dp"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="bottom|center"
+            android:textAllCaps="true"
+            android:paddingTop="5dp"
+            android:textAppearance="@android:style/TextAppearance.Large"
+            android:textSize="28sp"
+            android:fontFamily="sans-serif-light"
+            android:textColor="@color/brown"
+            android:text="Work Guide"
+            android:layout_marginBottom="0dp"
+            tools:targetApi="jelly_bean"
+            tools:ignore="HardcodedText" />
+
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingStart="20dp"
+            android:gravity="left"
+            android:paddingTop="30dp"
+            android:textAllCaps="true"
+            android:textAppearance="@android:style/TextAppearance.Large"
+            android:textSize="20sp"
+            android:fontFamily="serif-monospace"
+            android:textColor="@color/brown"
+            android:text="1)Text To Speech"
+            android:layout_marginBottom="0dp"
+            android:paddingLeft="20dp"
+             tools:ignore="HardcodedText,RtlHardcoded,RtlSymmetry"
+            tools:targetApi="jelly_bean" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="bottom|center"
+            android:paddingTop="10dp"
+            android:paddingStart="20dp"
+            android:paddingRight="10dp"
+            android:textAppearance="@android:style/TextAppearance.Large"
+            android:textSize="20sp"
+            android:fontFamily="serif-monospace-dark"
+            android:textColor="@color/colorPrimary"
+            android:text=" Type or Copy the text.Press play &amp; listen to the topic that you want to read"
+            android:layout_marginBottom="0dp"
+            tools:targetApi="jelly_bean"
+            tools:ignore="HardcodedText,RtlSymmetry"
+            android:paddingLeft="20dp"
+            android:paddingEnd="10dp" />
+
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingStart="20dp"
+            android:gravity="left"
+            android:paddingTop="30dp"
+            android:textAllCaps="true"
+            android:textAppearance="@android:style/TextAppearance.Large"
+            android:textSize="20sp"
+            android:fontFamily="serif-monospace"
+            android:textColor="@color/brown"
+            android:text="2)Floating TTS"
+            android:layout_marginBottom="0dp"
+            android:paddingLeft="20dp"
+            tools:targetApi="jelly_bean"
+            tools:ignore="HardcodedText,RtlHardcoded,RtlSymmetry" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="bottom|center"
+            android:paddingTop="10dp"
+            android:paddingStart="20dp"
+            android:textAppearance="@android:style/TextAppearance.Large"
+            android:textSize="20sp"
+            android:paddingRight="10dp"
+            android:fontFamily="serif-monospace-dark"
+            android:textColor="@color/colorPrimary"
+            android:text="Enables Drag over other apps to provide text into audio.Drag &amp; Drop at the bottom to exit the service"
+            android:layout_marginBottom="0dp"
+            tools:targetApi="jelly_bean"
+            tools:ignore="HardcodedText,RtlSymmetry"
+            android:paddingLeft="20dp"
+            android:paddingEnd="10dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingStart="20dp"
+            android:gravity="left"
+            android:paddingTop="30dp"
+            android:textAllCaps="true"
+            android:textAppearance="@android:style/TextAppearance.Large"
+            android:textSize="20sp"
+            android:fontFamily="serif-monospace"
+            android:textColor="@color/brown"
+            android:text="3)Google Password Locker"
+            android:layout_marginBottom="0dp"
+            android:paddingLeft="20dp"
+            tools:targetApi="jelly_bean"
+            tools:ignore="HardcodedText,RtlHardcoded,RtlSymmetry" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="bottom|center"
+            android:paddingTop="10dp"
+            android:paddingStart="20dp"
+            android:paddingRight="10dp"
+            android:textAppearance="@android:style/TextAppearance.Large"
+            android:textSize="20sp"
+            android:fontFamily="serif-monospace-dark"
+            android:textColor="@color/colorPrimary"
+            android:text="Never waste time with generating OTPs. It Redirects you to password Locker of your Google account"
+            android:layout_marginBottom="0dp"
+            tools:targetApi="jelly_bean"
+            tools:ignore="HardcodedText,RtlSymmetry"
+            android:paddingLeft="20dp"
+            android:paddingEnd="10dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingStart="20dp"
+            android:gravity="left"
+            android:paddingTop="30dp"
+            android:textAllCaps="true"
+            android:textAppearance="@android:style/TextAppearance.Large"
+            android:textSize="20sp"
+            android:fontFamily="serif-monospace"
+            android:textColor="@color/brown"
+            android:text="4)Google Sheet Viewer"
+            android:layout_marginBottom="0dp"
+            android:paddingLeft="20dp"
+            tools:targetApi="jelly_bean"
+            tools:ignore="HardcodedText,RtlHardcoded,RtlSymmetry" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="bottom|center"
+            android:paddingTop="10dp"
+            android:paddingStart="20dp"
+            android:paddingRight="10dp"
+            android:textAppearance="@android:style/TextAppearance.Large"
+            android:textSize="20sp"
+            android:fontFamily="serif-monospace-dark"
+            android:textColor="@color/colorPrimary"
+            android:text="Mange your financial &amp; accounting.Copy &amp; Paste the Google Sheet URL &amp; view the data "
+            android:layout_marginBottom="0dp"
+            tools:ignore="HardcodedText,RtlSymmetry"
+            tools:targetApi="jelly_bean"
+            android:paddingLeft="20dp"
+            android:paddingEnd="10dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingStart="20dp"
+            android:gravity="left"
+            android:paddingTop="30dp"
+            android:textAllCaps="true"
+            android:textAppearance="@android:style/TextAppearance.Large"
+            android:textSize="20sp"
+            android:fontFamily="serif-monospace"
+            android:textColor="@color/brown"
+            android:text="5)Need For Software"
+            android:layout_marginBottom="0dp"
+            android:paddingLeft="20dp"
+            tools:ignore="HardcodedText,RtlHardcoded,RtlSymmetry"
+            tools:targetApi="jelly_bean" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="bottom|center"
+            android:paddingTop="10dp"
+            android:paddingStart="20dp"
+            android:paddingRight="10dp"
+            android:textAppearance="@android:style/TextAppearance.Large"
+            android:textSize="20sp"
+            android:fontFamily="serif-monospace-dark"
+            android:textColor="@color/colorPrimary"
+            android:text="Never Risk in Spending time &amp; money for Software.Redirects you to 24*7 Online Software Shop"
+            android:layout_marginBottom="0dp"
+            tools:ignore="HardcodedText,RtlSymmetry"
+            tools:targetApi="jelly_bean"
+            android:paddingLeft="20dp"
+            android:paddingEnd="10dp" />
+
+
+
+
+
+    </LinearLayout>
+
+
+</ScrollView>
