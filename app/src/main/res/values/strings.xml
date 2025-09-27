@@ -41,6 +41,9 @@
     <string name="navigation_drawer_close">Close navigation drawer</string>
 
     <string name="title_activity_digi_financier">DigiFinancier</string>
+    
+    <!-- Google Sign-In -->
+    <string name="default_web_client_id">790616000253-mrhogs782ll01ntn44q69jdma33bd9hu.apps.googleusercontent.com</string>
 
     <!-- TODO: Remove or change this placeholder text -->
 

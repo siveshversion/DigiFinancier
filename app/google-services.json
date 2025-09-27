@@ -3,7 +3,7 @@
     "project_number": "790616000253",
     "firebase_url": "https://digifinancier-dec73.firebaseio.com",
     "project_id": "digifinancier-dec73",
-    "storage_bucket": "digifinancier-dec73.appspot.com"
+    "storage_bucket": "digifinancier-dec73.firebasestorage.app"
   },
   "client": [
     {
@@ -33,20 +33,13 @@
         }
       ],
       "services": {
-        "analytics_service": {
-          "status": 1
-        },
         "appinvite_service": {
-          "status": 2,
           "other_platform_oauth_client": [
             {
               "client_id": "790616000253-mrhogs782ll01ntn44q69jdma33bd9hu.apps.googleusercontent.com",
               "client_type": 3
             }
           ]
-        },
-        "ads_service": {
-          "status": 2
         }
       }
     }
