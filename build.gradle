@@ -1,27 +1,7 @@
-// Top-level build file where you can add configuration options common to all sub-projects/modules.
+// Top-level build file kept minimal because repositories are managed in settings.gradle
 
-buildscript {
-    repositories {
-        google()
-        mavenCentral()
-    }
-    dependencies {
-        classpath 'com.android.tools.build:gradle:8.13.0'
-        classpath 'com.google.gms:google-services:4.4.3'
-        classpath 'com.google.firebase:firebase-crashlytics-gradle:2.9.9' // Added Crashlytics plugin classpath
-    }
-}
+// Keep only the clean task; plugin management is handled in settings.gradle
 
-configurations.all {
-    resolutionStrategy {
-        force 'net.sf.proguard:proguard-gradle:5.2.1'
-    }
-}
-
-allprojects {
-    repositories {
-        mavenCentral() // Replaced jcenter() with mavenCentral()
-        maven { url = "https://jitpack.io" }
-        google()
-    }
+task clean(type: Delete) {
+    delete rootProject.buildDir
 }

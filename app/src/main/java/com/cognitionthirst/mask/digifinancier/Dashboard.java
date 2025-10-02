@@ -9,7 +9,6 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
 
-
 import com.txusballesteros.bubbles.BubbleLayout;
 import com.txusballesteros.bubbles.BubblesManager;
 import com.txusballesteros.bubbles.OnInitializedCallback;
@@ -21,9 +20,8 @@ import java.util.Arrays;
 public class Dashboard extends AppCompatActivity {
 
     private BubblesManager bubblesManager;
-
-    private ListView mainListView ;
-    private ArrayAdapter<String> listAdapter ;
+     private ListView mainListView ;
+     private ArrayAdapter<String> listAdapter ;
 
 
 
@@ -34,7 +32,6 @@ public class Dashboard extends AppCompatActivity {
 
 
         mainListView = (ListView) findViewById( R.id.mainListView );
-
 
 
         // Creates a List of digiassistant services.
@@ -114,12 +111,16 @@ public class Dashboard extends AppCompatActivity {
     }
 
     private void initializeBubblesManager() {
-        if (bubblesManager == null) {
-            bubblesManager = new BubblesManager.Builder(this)
-                    .setTrashLayout(R.layout.bubble_trash_layout)
-                    .build();
-            bubblesManager.initialize();
-        }
+        bubblesManager = new BubblesManager.Builder(this)
+                .setTrashLayout(R.layout.bubble_trash_layout)
+                .setInitializationCallback(new OnInitializedCallback() {
+                    @Override
+                    public void onInitialized() {
+                        addNewBubble();
+                    }
+                })
+                .build();
+        bubblesManager.initialize();
     }
 
     @Override
