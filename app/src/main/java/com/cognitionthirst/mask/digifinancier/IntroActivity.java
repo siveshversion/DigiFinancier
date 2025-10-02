@@ -1,6 +1,7 @@
 package com.cognitionthirst.mask.digifinancier;
 
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
@@ -128,6 +129,7 @@ public class IntroActivity extends AppCompatActivity {
     };
 
 
+    @SuppressLint("NewApi")
     private void addBottomDots(int currentPage) {
         dots = new TextView[layouts.length];
 

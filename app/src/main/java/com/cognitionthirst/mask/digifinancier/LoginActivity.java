@@ -17,12 +17,14 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.google.android.gms.auth.api.signin.GoogleSignIn;
-import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
-import com.google.android.gms.auth.api.signin.GoogleSignInClient;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
 import com.google.android.gms.common.SignInButton;
 import com.google.android.gms.common.api.ApiException;
+import com.google.android.gms.auth.api.identity.BeginSignInRequest;
+import com.google.android.gms.auth.api.identity.BeginSignInResult;
+import com.google.android.gms.auth.api.identity.Identity;
+import com.google.android.gms.auth.api.identity.SignInClient;
+import com.google.android.gms.auth.api.identity.SignInCredential;
+import androidx.activity.result.IntentSenderRequest;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthCredential;
@@ -37,11 +39,11 @@ public class LoginActivity extends AppCompatActivity {
     private ProgressBar progressBar;
     private Button btnSignup, btnLogin, btnReset;
     private SignInButton btnGoogleSignIn;
-    private GoogleSignInClient googleSignInClient;
-    private static final int RC_SIGN_IN = 9001;
 
-    // Activity Result launcher for Google Sign-In
-    private ActivityResultLauncher<Intent> googleSignInLauncher;
+    // Identity API client and request
+    private SignInClient oneTapClient;
+    private BeginSignInRequest signInRequest;
+    private ActivityResultLauncher<IntentSenderRequest> oneTapLauncher;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -67,35 +69,33 @@ public class LoginActivity extends AppCompatActivity {
             btnReset = (Button) findViewById(R.id.btn_reset_password);
             btnGoogleSignIn = (SignInButton) findViewById(R.id.btn_google_signin);
             
-            // Configure Google Sign-In
-            GoogleSignInOptions gso = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
-                    .requestIdToken(getString(R.string.default_web_client_id))
-                    .requestEmail()
+            // Configure Google Identity Services (One Tap) for ID token
+            oneTapClient = Identity.getSignInClient(this);
+            signInRequest = BeginSignInRequest.builder()
+                    .setGoogleIdTokenRequestOptions(BeginSignInRequest.GoogleIdTokenRequestOptions.builder()
+                            .setSupported(true)
+                            .setServerClientId(getString(R.string.default_web_client_id))
+                            .setFilterByAuthorizedAccounts(false)
+                            .build())
                     .build();
-            googleSignInClient = GoogleSignIn.getClient(this, gso);
 
-            // Register ActivityResult launcher to handle Google Sign-In result
-            googleSignInLauncher = registerForActivityResult(
-                    new ActivityResultContracts.StartActivityForResult(),
+            // Register ActivityResult launcher for the IntentSender produced by beginSignIn
+            oneTapLauncher = registerForActivityResult(
+                    new ActivityResultContracts.StartIntentSenderForResult(),
                     result -> {
                         if (result.getResultCode() == Activity.RESULT_OK) {
-                            Intent data = result.getData();
                             try {
-                                Task<GoogleSignInAccount> task = GoogleSignIn.getSignedInAccountFromIntent(data);
-                                GoogleSignInAccount account = task.getResult(ApiException.class);
-                                firebaseAuthWithGoogle(account.getIdToken());
-                            } catch (ApiException e) {
-                                android.util.Log.e("LoginActivity", "Google sign in failed: " + e.getStatusCode(), e);
-                                Toast.makeText(this, "Google sign in failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
-                            }
-                        } else {
-                            // When user cancels or sign-in failed
-                            Intent data = result.getData();
-                            try {
-                                Task<GoogleSignInAccount> task = GoogleSignIn.getSignedInAccountFromIntent(data);
-                                // attempt to get exception if present
-                                task.getResult(ApiException.class);
-                            } catch (Exception ignored) {
+                                Intent data = result.getData();
+                                SignInCredential credential = oneTapClient.getSignInCredentialFromIntent(data);
+                                String idToken = credential.getGoogleIdToken();
+                                if (idToken != null) {
+                                    firebaseAuthWithGoogle(idToken);
+                                } else {
+                                    Toast.makeText(this, "No ID token received", Toast.LENGTH_LONG).show();
+                                }
+                            } catch (Exception e) {
+                                android.util.Log.e("LoginActivity", "OneTap sign-in failed", e);
+                                Toast.makeText(this, "Google sign in failed", Toast.LENGTH_LONG).show();
                             }
                         }
                     }
@@ -182,8 +182,22 @@ public class LoginActivity extends AppCompatActivity {
     }
     
     private void signInWithGoogle() {
-        Intent signInIntent = googleSignInClient.getSignInIntent();
-        googleSignInLauncher.launch(signInIntent);
+        // Use Identity API beginSignIn to launch the One Tap / Google Sign-In flow and obtain an ID token
+        oneTapClient.beginSignIn(signInRequest)
+                .addOnSuccessListener(this, result -> {
+                    try {
+                        IntentSenderRequest req = new IntentSenderRequest.Builder(result.getPendingIntent().getIntentSender()).build();
+                        oneTapLauncher.launch(req);
+                    } catch (Exception e) {
+                        android.util.Log.e("LoginActivity", "Failed to launch OneTap UI", e);
+                        Toast.makeText(this, "Unable to start Google sign-in", Toast.LENGTH_SHORT).show();
+                    }
+                })
+                .addOnFailureListener(this, e -> {
+                    android.util.Log.w("LoginActivity", "beginSignIn failed", e);
+                    // fallback: inform user
+                    Toast.makeText(this, "Google sign-in is not available", Toast.LENGTH_SHORT).show();
+                });
     }
     
     private void firebaseAuthWithGoogle(String idToken) {
