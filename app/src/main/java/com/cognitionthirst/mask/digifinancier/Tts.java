@@ -31,26 +31,20 @@ public class Tts extends AppCompatActivity {
         btn = (Button) findViewById(R.id.btn);
         stop = (Button) findViewById(R.id.stop);
 
-        if (sdk < android.os.Build.VERSION_CODES.HONEYCOMB) {
-            android.text.ClipboardManager clipboard = (android.text.ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-            CharSequence clipText = clipboard.getText();
-            pasteText = clipText != null ? clipText.toString() : "";
-            text.setText(pasteText);
-
-        } else {
-
+        // Use modern ClipboardManager API (minSdk >= 23) to read clipboard text if available
+        try {
             ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-            if (clipboard.hasPrimaryClip() == true) {
+            if (clipboard != null && clipboard.hasPrimaryClip()) {
                 ClipData.Item item = clipboard.getPrimaryClip().getItemAt(0);
-                CharSequence itemText = item.getText();
+                CharSequence itemText = item != null ? item.getText() : null;
                 pasteText = itemText != null ? itemText.toString() : "";
                 text.setText(pasteText);
-
             } else {
-
                 Toast.makeText(getApplicationContext(), "Type/Copy the Text & Enjoy Hearing", Toast.LENGTH_SHORT).show();
-
             }
+        } catch (Exception e) {
+            // If clipboard access fails, ignore and continue
+            android.util.Log.w("Tts", "Clipboard read failed", e);
         }
 
 
@@ -71,7 +65,12 @@ public class Tts extends AppCompatActivity {
                 CharSequence textContent = text.getText();
                 String toSpeak = textContent != null ? textContent.toString() : "";
                 if (!toSpeak.isEmpty()) {
-                    tts.speak(toSpeak, TextToSpeech.QUEUE_FLUSH, null);
+                    if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.LOLLIPOP) {
+                        // New non-deprecated overload
+                        tts.speak(toSpeak, TextToSpeech.QUEUE_FLUSH, null, "tts_utterance");
+                    } else {
+                        tts.speak(toSpeak, TextToSpeech.QUEUE_FLUSH, null);
+                    }
                 }
             }
         });

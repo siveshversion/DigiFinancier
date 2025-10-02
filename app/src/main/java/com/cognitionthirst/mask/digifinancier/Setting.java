@@ -77,11 +77,12 @@ public class Setting extends AppCompatActivity {
 
     public  void ShowDialog(View view) {
         AlertDialog.Builder alertDialogBuilder = new AlertDialog.Builder(this);
-        alertDialogBuilder.setTitle(Html.fromHtml("<font color='#ff6861'>Log Me Out </font>"));
+        // Use modern Html.fromHtml overload
+        alertDialogBuilder.setTitle(Html.fromHtml("<font color='#ff6861'>Log Me Out </font>", Html.FROM_HTML_MODE_LEGACY));
 
 
 
-        alertDialogBuilder.setMessage(Html.fromHtml("<font color='#2D0C11'>\n Are You Sure? </font>"));
+        alertDialogBuilder.setMessage(Html.fromHtml("<font color='#2D0C11'>\n Are You Sure? </font>", Html.FROM_HTML_MODE_LEGACY));
 
         alertDialogBuilder.setPositiveButton("Yes",  new DialogInterface.OnClickListener()
         {

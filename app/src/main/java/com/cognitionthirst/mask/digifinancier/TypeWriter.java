@@ -3,6 +3,7 @@ package com.cognitionthirst.mask.digifinancier;
 
 import android.content.Context;
 import android.os.Handler;
+import android.os.Looper;
 import android.util.AttributeSet;
 
 /**
@@ -21,7 +22,7 @@ public class TypeWriter extends androidx.appcompat.widget.AppCompatTextView {
         super(context, attrs);
     }
 
-    private Handler mHandler = new Handler();
+    private Handler mHandler = new Handler(Looper.getMainLooper());
 
     private Runnable characterAdder = new Runnable() {
 

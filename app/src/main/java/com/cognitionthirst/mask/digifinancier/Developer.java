@@ -10,8 +10,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.activity.OnBackPressedCallback;
 import android.view.View;
 
-import com.github.clans.fab.FloatingActionButton;
-import com.github.clans.fab.FloatingActionMenu;
 import com.hitomi.cmlibrary.CircleMenu;
 import com.hitomi.cmlibrary.OnMenuSelectedListener;
 import com.hitomi.cmlibrary.OnMenuStatusChangeListener;
@@ -52,14 +50,14 @@ public class Developer extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_developer);
 
-        final TypeWriter tw = (TypeWriter) findViewById(R.id.txt);
+        final TypeWriter tw = findViewById(R.id.txt);
         tw.setText("");
         tw.setTypeface(Typeface.create("sans-monospace", Typeface.NORMAL));
         tw.setCharacterDelay(150);
         tw.animateText("TAP YELLOWISH ICON \n & \n STAY CONNECTED WITH US");
 
 
-        circleMenu = (CircleMenu) findViewById(R.id.circle_menu);
+        circleMenu = findViewById(R.id.circle_menu);
 
         circleMenu.setMainMenu(Color.parseColor("#FFFC46"), R.mipmap.fbpages, R.mipmap.fbpages);
         circleMenu.addSubMenu(Color.parseColor("#FFCCD9"), R.mipmap.cognitionthirst)
@@ -68,32 +66,22 @@ public class Developer extends AppCompatActivity {
 
 
 
-        circleMenu.setOnMenuSelectedListener(new OnMenuSelectedListener() {
-
-                                                 @Override
-                                                 public void onMenuSelected(int index) {
-                                                     switch (index) {
-                                                         case 0:
-                                                             Intent cognitionthirstIntent = getOpenCognitionthirstIntent(Developer.this);
-                                                             startActivity(cognitionthirstIntent);
-                                                             break;
-                                                         case 1:
-                                                             Intent picspectacleIntent = getOpenPicspectacleIntent(Developer.this);
-                                                             startActivity(picspectacleIntent);
-                                                             break;
-
-                                                         case 2:
-                                                             Intent godsciIntent = getOpenGodsciIntent(Developer.this);
-                                                             startActivity(godsciIntent);
-                                                             break;
-
-                                                     }
-                                                 }
-                                             }
-
-
-
-        );
+        circleMenu.setOnMenuSelectedListener(index -> {
+            switch (index) {
+                case 0:
+                    Intent cognitionthirstIntent = getOpenCognitionthirstIntent(Developer.this);
+                    startActivity(cognitionthirstIntent);
+                    break;
+                case 1:
+                    Intent picspectacleIntent = getOpenPicspectacleIntent(Developer.this);
+                    startActivity(picspectacleIntent);
+                    break;
+                case 2:
+                    Intent godsciIntent = getOpenGodsciIntent(Developer.this);
+                    startActivity(godsciIntent);
+                    break;
+            }
+        });
 
         // Handle back press with OnBackPressedDispatcher
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {

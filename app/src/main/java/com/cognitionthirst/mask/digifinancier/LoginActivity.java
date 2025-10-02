@@ -1,5 +1,6 @@
 package com.cognitionthirst.mask.digifinancier;
 
+import android.app.Activity;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.content.res.Configuration;
@@ -11,6 +12,8 @@ import android.widget.EditText;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -36,6 +39,9 @@ public class LoginActivity extends AppCompatActivity {
     private SignInButton btnGoogleSignIn;
     private GoogleSignInClient googleSignInClient;
     private static final int RC_SIGN_IN = 9001;
+
+    // Activity Result launcher for Google Sign-In
+    private ActivityResultLauncher<Intent> googleSignInLauncher;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -67,7 +73,34 @@ public class LoginActivity extends AppCompatActivity {
                     .requestEmail()
                     .build();
             googleSignInClient = GoogleSignIn.getClient(this, gso);
-            
+
+            // Register ActivityResult launcher to handle Google Sign-In result
+            googleSignInLauncher = registerForActivityResult(
+                    new ActivityResultContracts.StartActivityForResult(),
+                    result -> {
+                        if (result.getResultCode() == Activity.RESULT_OK) {
+                            Intent data = result.getData();
+                            try {
+                                Task<GoogleSignInAccount> task = GoogleSignIn.getSignedInAccountFromIntent(data);
+                                GoogleSignInAccount account = task.getResult(ApiException.class);
+                                firebaseAuthWithGoogle(account.getIdToken());
+                            } catch (ApiException e) {
+                                android.util.Log.e("LoginActivity", "Google sign in failed: " + e.getStatusCode(), e);
+                                Toast.makeText(this, "Google sign in failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                            }
+                        } else {
+                            // When user cancels or sign-in failed
+                            Intent data = result.getData();
+                            try {
+                                Task<GoogleSignInAccount> task = GoogleSignIn.getSignedInAccountFromIntent(data);
+                                // attempt to get exception if present
+                                task.getResult(ApiException.class);
+                            } catch (Exception ignored) {
+                            }
+                        }
+                    }
+            );
+
             if (inputEmail == null || inputPassword == null || progressBar == null || 
                 btnSignup == null || btnLogin == null || btnReset == null || btnGoogleSignIn == null) {
                 Toast.makeText(this, "Layout error", Toast.LENGTH_SHORT).show();
@@ -150,23 +183,7 @@ public class LoginActivity extends AppCompatActivity {
     
     private void signInWithGoogle() {
         Intent signInIntent = googleSignInClient.getSignInIntent();
-        startActivityForResult(signInIntent, RC_SIGN_IN);
-    }
-    
-    @Override
-    public void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        
-        if (requestCode == RC_SIGN_IN) {
-            Task<GoogleSignInAccount> task = GoogleSignIn.getSignedInAccountFromIntent(data);
-            try {
-                GoogleSignInAccount account = task.getResult(ApiException.class);
-                firebaseAuthWithGoogle(account.getIdToken());
-            } catch (ApiException e) {
-                android.util.Log.e("LoginActivity", "Google sign in failed: " + e.getStatusCode(), e);
-                Toast.makeText(this, "Google sign in failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
-            }
-        }
+        googleSignInLauncher.launch(signInIntent);
     }
     
     private void firebaseAuthWithGoogle(String idToken) {

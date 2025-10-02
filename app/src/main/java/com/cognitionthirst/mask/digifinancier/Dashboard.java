@@ -20,8 +20,6 @@ import java.util.Arrays;
 public class Dashboard extends AppCompatActivity {
 
     private BubblesManager bubblesManager;
-     private ListView mainListView ;
-     private ArrayAdapter<String> listAdapter ;
 
 
 
@@ -31,16 +29,15 @@ public class Dashboard extends AppCompatActivity {
         setContentView(R.layout.activity_dashboard);
 
 
-        mainListView = (ListView) findViewById( R.id.mainListView );
+        ListView mainListView = findViewById(R.id.mainListView);
 
 
         // Creates a List of digiassistant services.
         String[] planets = new String[] {"", "Text To Speech"};
-        ArrayList<String> planetList = new ArrayList<String>();
-        planetList.addAll( Arrays.asList(planets) );
+        ArrayList<String> planetList = new ArrayList<>(Arrays.asList(planets));
 
         // Create ArrayAdapter using this list.
-        listAdapter = new ArrayAdapter<String>(this, R.layout.simplerow, planetList);
+        ArrayAdapter<String> listAdapter = new ArrayAdapter<>(this, R.layout.simplerow, planetList);
 
         // Add more values. If you passed a String[] instead of a List<String>
         // into the ArrayAdapter constructor, you must not add more items.
@@ -52,25 +49,15 @@ public class Dashboard extends AppCompatActivity {
         mainListView.setAdapter( listAdapter );
 
 
-        mainListView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
-
-            public void onItemClick(AdapterView<?> parent, View view,
-                                    int position, long id) {
-                switch( position )
-                {
-                    case 1:
-                        Intent newActivity0 = new Intent(Dashboard.this, Tts.class);
-                        startActivity(newActivity0);
-                        break;
-
-
-                    case 2:
-
-                        addNewBubble();
-                        break;
-
-
-                }
+        mainListView.setOnItemClickListener((parent, view, position, id) -> {
+            switch(position) {
+                case 1:
+                    Intent newActivity0 = new Intent(Dashboard.this, Tts.class);
+                    startActivity(newActivity0);
+                    break;
+                case 2:
+                    addNewBubble();
+                    break;
             }
         });
 
@@ -91,19 +78,9 @@ public class Dashboard extends AppCompatActivity {
         if (bubblesManager == null) {
             initializeBubblesManager();
         }
-        BubbleLayout bubbleView = (BubbleLayout) LayoutInflater.from(Dashboard.this).inflate(R.layout.bubble_layout, null);
-        bubbleView.setOnBubbleRemoveListener(new BubbleLayout.OnBubbleRemoveListener() {
-            @Override
-            public void onBubbleRemoved(BubbleLayout bubble) { }
-        });
-        bubbleView.setOnBubbleClickListener(new BubbleLayout.OnBubbleClickListener() {
-
-            @Override
-            public void onBubbleClick(BubbleLayout bubble) {
-                startActivity(new Intent(Dashboard.this, Tts.class));
-
-            }
-        });
+        BubbleLayout bubbleView = (BubbleLayout) LayoutInflater.from(Dashboard.this).inflate(R.layout.bubble_layout, null, false);
+        bubbleView.setOnBubbleRemoveListener(bubble -> { });
+        bubbleView.setOnBubbleClickListener(bubble -> startActivity(new Intent(Dashboard.this, Tts.class)));
 
         bubbleView.setShouldStickToWall(true);
         bubblesManager.addBubble(bubbleView, 60, 20);
@@ -113,12 +90,7 @@ public class Dashboard extends AppCompatActivity {
     private void initializeBubblesManager() {
         bubblesManager = new BubblesManager.Builder(this)
                 .setTrashLayout(R.layout.bubble_trash_layout)
-                .setInitializationCallback(new OnInitializedCallback() {
-                    @Override
-                    public void onInitialized() {
-                        addNewBubble();
-                    }
-                })
+                .setInitializationCallback(this::addNewBubble)
                 .build();
         bubblesManager.initialize();
     }

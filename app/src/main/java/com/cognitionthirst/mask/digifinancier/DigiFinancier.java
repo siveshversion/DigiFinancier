@@ -30,11 +30,16 @@ import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Locale;
 import java.util.TimeZone;
+import androidx.activity.result.ActivityResultCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 
 public class DigiFinancier extends AppCompatActivity
         implements NavigationView.OnNavigationItemSelectedListener {
 
     FirebaseRemoteConfig mFirebaseRemoteConfig;
+
+    private ActivityResultLauncher<Intent> overlayPermissionLauncher;
 
 
 
@@ -48,11 +53,24 @@ public class DigiFinancier extends AppCompatActivity
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        
+
         try {
             setContentView(R.layout.activity_digi_financier);
         Toolbar toolbar = (Toolbar) findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
+
+        // Register activity result launcher for overlay permission
+        overlayPermissionLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    // After returning from settings, check permission
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                        if (!Settings.canDrawOverlays(DigiFinancier.this)) {
+                            Toast.makeText(DigiFinancier.this, "Overlay permission not granted", Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                }
+        );
 
         DrawerLayout drawer = (DrawerLayout) findViewById(R.id.drawer_layout);
         ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(
@@ -82,12 +100,11 @@ public class DigiFinancier extends AppCompatActivity
         //you have to ask for the permission in runtime.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !Settings.canDrawOverlays(this)) {
 
-
             //If the draw over permission is not available open the settings screen
             //to grant the permission.
             Intent intent = new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
                     Uri.parse("package:" + getPackageName()));
-            startActivityForResult(intent, CODE_DRAW_OVER_OTHER_APP_PERMISSION);
+            overlayPermissionLauncher.launch(intent);
         }
 
 
@@ -120,16 +137,17 @@ public class DigiFinancier extends AppCompatActivity
         mFirebaseRemoteConfig = FirebaseRemoteConfig.getInstance();
 
 
-        long cacheExpiration=0;
-        mFirebaseRemoteConfig.fetch(cacheExpiration)
-                .addOnCompleteListener(this, new OnCompleteListener<Void>() {
+        // Use fetchAndActivate which fetches and activates in one call (avoids deprecated separate fetch/activate)
+        mFirebaseRemoteConfig.fetchAndActivate()
+                .addOnCompleteListener(this, new OnCompleteListener<Boolean>() {
                     @Override
-                    public void onComplete(@NonNull Task<Void> task) {
+                    public void onComplete(@NonNull Task<Boolean> task) {
                         if (task.isSuccessful()) {
-
-                            // Once the config is successfully fetched it must be activated before newly fetched
-                            // values are returned.
-                            mFirebaseRemoteConfig.activate();
+                            // fetchAndActivate succeeded; activated indicates whether the fetched configs were activated
+                            boolean activated = task.getResult();
+                            android.util.Log.d("DigiFinancier", "RemoteConfig fetchAndActivate success, activated=" + activated);
+                        } else {
+                            android.util.Log.w("DigiFinancier", "RemoteConfig fetchAndActivate failed", task.getException());
                         }
                         displayWelcomeMessage();
                     }
