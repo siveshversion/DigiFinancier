@@ -15,11 +15,11 @@
       },
       "oauth_client": [
         {
-          "client_id": "790616000253-fjjimk7tdr13kt9ssphditd60ion2d09.apps.googleusercontent.com",
+          "client_id": "790616000253-rjcf16nvt96loahsfg4vrf7vtl3j9mqf.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.cognitionthirst.mask.digifinancier",
-            "certificate_hash": "cc64e468c2e15130bd2f17d55f61d478c3f1cb9a"
+            "certificate_hash": "e8357f2a32a72e6a3fcfd15a9eaad0ccd8a9cb33"
           }
         },
         {
