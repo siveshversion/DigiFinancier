@@ -123,6 +123,10 @@ public class DigiFinancier extends AppCompatActivity
 
 
 
+        findViewById(R.id.btnExpenseTracker).setOnClickListener(v -> {
+            startActivity(new Intent(DigiFinancier.this, ExpenseTracker.class));
+        });
+
         final TypeWriter tw = (TypeWriter) findViewById(R.id.about_app);
         tw.setText("");
         tw.setTypeface(Typeface.MONOSPACE, Typeface.NORMAL);

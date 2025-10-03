@@ -28,25 +28,25 @@ public class Sheets extends AppCompatActivity {
         wv1=(WebView)findViewById(R.id.wv1);
         wv1.setWebViewClient(new MyBrowser());
 
-        b1.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                String url = ed1.getText().toString().trim();
-                if (url.isEmpty()) {
-                    Toast.makeText(Sheets.this, "Please enter a URL", Toast.LENGTH_SHORT).show();
-                    return;
-                }
-                if (!url.startsWith("http://") && !url.startsWith("https://")) {
-                    url = "https://" + url;
-                }
-                if (URLUtil.isValidUrl(url)) {
-                    wv1.getSettings().setLoadsImagesAutomatically(true);
-                    wv1.getSettings().setJavaScriptEnabled(true);
-                    wv1.setScrollBarStyle(View.SCROLLBARS_INSIDE_OVERLAY);
-                    wv1.loadUrl(url);
-                } else {
-                    Toast.makeText(Sheets.this, "Invalid URL", Toast.LENGTH_SHORT).show();
-                }
+        wv1.getSettings().setJavaScriptEnabled(true);
+        wv1.getSettings().setLoadsImagesAutomatically(true);
+        wv1.getSettings().setDomStorageEnabled(true);
+        wv1.setScrollBarStyle(View.SCROLLBARS_INSIDE_OVERLAY);
+
+        b1.setOnClickListener(v -> {
+            String url = ed1.getText().toString().trim();
+            if (url.isEmpty()) {
+                Toast.makeText(Sheets.this, "Please enter a URL", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            if (!url.startsWith("http://") && !url.startsWith("https://")) {
+                url = "https://" + url;
+            }
+            if (URLUtil.isValidUrl(url)) {
+                wv1.loadUrl(url);
+                Toast.makeText(Sheets.this, "Loading...", Toast.LENGTH_SHORT).show();
+            } else {
+                Toast.makeText(Sheets.this, "Invalid URL", Toast.LENGTH_SHORT).show();
             }
         });
     }

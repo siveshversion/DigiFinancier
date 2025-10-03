@@ -1,23 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/orange"
-
     app:layout_behavior="@string/appbar_scrolling_view_behavior"
     tools:context="com.cognitionthirst.mask.digifinancier.DigiFinancier"
-    tools:showIn="@layout/app_bar_digi_financier"
+    tools:showIn="@layout/app_bar_digi_financier">
 
-    >
-
-    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    <LinearLayout
         android:orientation="vertical"
-        android:layout_width="fill_parent"
-        android:layout_height="fill_parent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         tools:ignore="ScrollViewSize">
+
+    <Button
+        android:id="@+id/btnExpenseTracker"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:text="View Expense Tracker"
+        android:background="@color/colorPrimary"
+        android:textColor="@color/white"
+        android:textSize="18sp"
+        android:padding="16dp" />
 
 
 
@@ -31,6 +38,8 @@
         android:layout_marginTop="50dp"
         android:fontFamily="sans-serif-light"
         android:text="Thought of the Day"
+        android:textColor="@color/brown"
+        android:textStyle="bold"
         android:layout_alignParentTop="true"
         android:layout_alignParentStart="true"
         android:layout_alignParentLeft="true"
@@ -45,6 +54,7 @@
         android:gravity="center"
         android:textSize="22sp"
         android:fontFamily="sans-serif-light"
+        android:textColor="@color/brown"
         android:layout_centerHorizontal="true"
         android:layout_marginTop="40dp"
         android:background="@drawable/textview_border"
@@ -81,6 +91,8 @@
         android:layout_height="wrap_content"
         android:layout_below="@+id/about_app"
         android:textSize="22sp"
+        android:textColor="@color/brown"
+        android:textStyle="bold"
         android:paddingBottom="60dp"
         android:layout_gravity="center"
         android:layout_marginTop="5dp"
