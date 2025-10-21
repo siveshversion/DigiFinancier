@@ -16,38 +16,31 @@
         android:textColor="@color/white"
         android:padding="20dp" />
 
-    <HorizontalScrollView
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:orientation="horizontal"
         android:padding="8dp">
         
-        <LinearLayout
-            android:layout_width="wrap_content"
+        <Spinner
+            android:id="@+id/spinnerCategory"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
-            
-            <Button
-                android:id="@+id/btnPieChart"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Pie Chart"
-                android:layout_margin="4dp" />
-            
-            <Button
-                android:id="@+id/btnBarChart"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Bar Chart"
-                android:layout_margin="4dp" />
-            
-            <Button
-                android:id="@+id/btnLineChart"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Line Chart"
-                android:layout_margin="4dp" />
-        </LinearLayout>
-    </HorizontalScrollView>
+            android:layout_weight="1"
+            android:padding="12dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/spinner_background"
+            android:popupBackground="@color/white" />
+        
+        <Spinner
+            android:id="@+id/spinnerChartType"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:padding="12dp"
+            android:background="@drawable/spinner_background"
+            android:popupBackground="@color/white" />
+    </LinearLayout>
 
     <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
